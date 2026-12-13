@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập IM10001 - Giới Thiệu Ngành | HCMUT - SIM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bk-navy: #032b91;
+      --bk-blue: #1488db;
+      --bk-light: #e8f3fc;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #162032;
+      --muted: #5a6a85;
+      --border: #dce5f2;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --shadow: 0 10px 30px rgba(3, 43, 145, 0.08);
+    }
+
+    body.dark {
+      --bg: #0b1220;
+      --card: #131d31;
+      --text: #e8eef9;
+      --muted: #93a4c3;
+      --border: #243352;
+      --bk-light: #1a2c4d;
+      --success-bg: rgba(22, 163, 74, 0.18);
+      --danger-bg: rgba(220, 38, 38, 0.18);
+      --warning-bg: rgba(217, 119, 6, 0.18);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #021d66 0%, var(--bk-navy) 55%, var(--bk-blue) 100%);
+      color: #fff;
+      padding: 18px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 4px 20px rgba(3, 43, 145, 0.22);
+    }
+
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      backdrop-filter: blur(8px);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .brand p {
+      font-size: 12.5px;
+      opacity: 0.88;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .timer-pill {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .timer-pill.active {
+      display: inline-flex;
+    }
+
+    .timer-pill.urgent {
+      background: #dc2626;
+      border-color: #fca5a5;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 24px auto 48px;
+      padding: 0 20px;
+    }
+
+    .hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .hero-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--bk-navy);
+      margin-bottom: 8px;
+    }
+
+    body.dark .hero-title {
+      color: #60a5fa;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-bottom: 18px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background: var(--bk-light);
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .stat-box strong {
+      display: block;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--bk-navy);
+    }
+
+    body.dark .stat-box strong {
+      color: #7cc4ff;
+    }
+
+    .stat-box span {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .control-panel {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .control-group {
+      margin-bottom: 16px;
+    }
+
+    .control-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .mode-btn {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+      text-align: center;
+    }
+
+    .mode-btn.active {
+      border-color: var(--bk-blue);
+      background: var(--bk-light);
+      color: var(--bk-navy);
+    }
+
+    body.dark .mode-btn.active {
+      color: #93c5fd;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text);
+      cursor: pointer;
+      margin-bottom: 16px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 13px 18px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--bk-navy), var(--bk-blue));
+      color: #fff;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 6px 18px rgba(20, 136, 219, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(20, 136, 219, 0.36);
+    }
+
+    .btn-secondary {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--bk-blue);
+      color: var(--bk-blue);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-danger {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--danger);
+      color: #fff;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .topic-chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: 0.18s;
+    }
+
+    .topic-chip:hover {
+      border-color: var(--bk-blue);
+      background: var(--bk-light);
+    }
+
+    .topic-chip span {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .topic-chip em {
+      font-style: normal;
+      font-size: 11.5px;
+      background: var(--bk-light);
+      color: var(--bk-navy);
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    body.dark .topic-chip em {
+      color: #93c5fd;
+    }
+
+    #quizSection {
+      display: none;
+    }
+
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .question-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-badge {
+      background: var(--bk-navy);
+      color: #fff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .source-tag {
+      background: var(--bk-light);
+      color: var(--bk-navy);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    body.dark .source-tag {
+      color: #93c5fd;
+    }
+
+    .flag-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .flag-btn.flagged {
+      background: var(--warning-bg);
+      border-color: var(--warning);
+      color: var(--warning);
+    }
+
+    .q-text {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 22px;
+      line-height: 1.55;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      width: 100%;
+      text-align: left;
+      padding: 15px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--bk-blue);
+      background: var(--bk-light);
+    }
+
+    .option-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13.5px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .option-btn.selected {
+      border-color: var(--bk-blue);
+      background: var(--bk-light);
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--bk-blue);
+      border-color: var(--bk-blue);
+      color: #fff;
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: var(--success-bg);
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: var(--danger-bg);
+    }
+
+    .option-btn.wrong .option-letter {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .explanation-box {
+      display: none;
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: var(--bk-light);
+      border-left: 4px solid var(--bk-blue);
+      font-size: 14px;
+    }
+
+    .explanation-box.show {
+      display: block;
+    }
+
+    .explanation-box h4 {
+      font-size: 14px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--bk-navy);
+    }
+
+    body.dark .explanation-box h4 {
+      color: #93c5fd;
+    }
+
+    .q-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .sidebar-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 96px;
+    }
+
+    .progress-wrap {
+      margin-bottom: 16px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .progress-bar {
+      height: 9px;
+      border-radius: 999px;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--bk-navy), var(--bk-blue));
+      transition: width 0.25s;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      margin: 14px 0 18px;
+      max-height: 320px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .nav-item {
+      height: 38px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      position: relative;
+      transition: 0.15s;
+    }
+
+    .nav-item.current {
+      border-color: var(--bk-navy);
+      box-shadow: 0 0 0 2px rgba(20, 136, 219, 0.28);
+    }
+
+    .nav-item.answered {
+      background: var(--bk-blue);
+      border-color: var(--bk-blue);
+      color: #fff;
+    }
+
+    .nav-item.correct {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .nav-item.wrong {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .nav-item.flagged::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #f59e0b;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    #resultSection {
+      display: none;
+    }
+
+    .result-hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin: 22px 0;
+    }
+
+    .score-box {
+      background: var(--bk-light);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .score-box .big {
+      font-size: 30px;
+      font-weight: 800;
+      color: var(--bk-navy);
+      line-height: 1.2;
+    }
+
+    body.dark .score-box .big {
+      color: #7cc4ff;
+    }
+
+    .score-box .lbl {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 20px 0 26px;
+    }
+
+    .breakdown-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .breakdown-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      gap: 10px;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .review-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .review-item.is-correct {
+      border-left: 5px solid var(--success);
+    }
+
+    .review-item.is-wrong {
+      border-left: 5px solid var(--danger);
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid,
+      .quiz-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar-card {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">BK</div>
+        <div>
+          <h1>Ôn Tập Giới Thiệu Ngành (IM10001)</h1>
+          <p>Khoa Quản lý Công nghiệp (SIM) • ĐH Bách Khoa – ĐHQG TP.HCM</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <div id="timerPill" class="timer-pill">⏱ <span id="timerText">40:00</span></div>
+        <button class="btn-ghost" id="homeBtn" style="display:none;" onclick="goHome()">← Trang chủ</button>
+        <button class="btn-ghost" id="themeBtn" onclick="toggleTheme()">🌙 Giao diện tối</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="homeSection">
+      <div class="hero-card">
+        <div class="hero-grid">
+          <div>
+            <h2 class="hero-title">Ngân hàng 40 câu trắc nghiệm IM10001</h2>
+            <p class="hero-desc">
+              Hệ thống câu hỏi được tổng hợp sát nội dung từ toàn bộ <strong>8 tài liệu PDF chính thức</strong> của môn học Giới thiệu ngành (Orientation to Management Studies). Hỗ trợ chấm điểm thang 10 và quy đổi thang 4 / điểm chữ chuẩn HCMUT.
+            </p>
+            <div class="stats-row">
+              <div class="stat-box">
+                <strong>40</strong>
+                <span>Câu hỏi trắc nghiệm</span>
+              </div>
+              <div class="stat-box">
+                <strong>8 PDF</strong>
+                <span>Chủ đề học phần</span>
+              </div>
+              <div class="stat-box">
+                <strong id="bestScoreStat">--</strong>
+                <span>Điểm cao nhất</span>
+              </div>
+            </div>
+
+            <div style="font-size:13.5px; font-weight:700; margin-bottom:6px;">Phân bổ nội dung 8 file PDF (bấm vào từng chủ đề để chọn nhanh):</div>
+            <div class="topics-grid" id="topicsOverview"></div>
+          </div>
+
+          <div class="control-panel">
+            <h3 style="font-size:16px; font-weight:800; margin-bottom:14px;">⚙️ Thiết lập buổi ôn tập</h3>
+            <div class="control-group">
+              <label for="topicSelect">Chọn phạm vi tài liệu PDF</label>
+              <select id="topicSelect">
+                <option value="ALL">📚 Tất cả 8 file PDF (40 câu hỏi)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <label>Chế độ làm bài</label>
+              <div class="mode-switch">
+                <button type="button" class="mode-btn active" id="modePractice" onclick="setMode('practice')">
+                  💡 Ôn tập<br /><small style="font-weight:500;opacity:.8">Hiện đáp án ngay</small>
+                </button>
+                <button type="button" class="mode-btn" id="modeExam" onclick="setMode('exam')">
+                  📝 Thi thử<br /><small style="font-weight:500;opacity:.8">Bấm giờ &amp; chấm GPA</small>
+                </button>
+              </div>
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="shuffleCheck" checked />
+              Xáo trộn thứ tự câu hỏi và các đáp án A/B/C/D
+            </label>
+
+            <button class="btn-primary" onclick="startQuiz()">🚀 Bắt đầu làm bài</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quizSection">
+      <div class="quiz-layout">
+        <div class="question-card">
+          <div class="q-header">
+            <div class="q-meta">
+              <span class="q-badge" id="qCounter">Câu 1 / 40</span>
+              <span class="source-tag" id="qSource">Nguồn PDF</span>
+            </div>
+            <button type="button" class="flag-btn" id="flagBtn" onclick="toggleFlag()">🚩 Đánh dấu xem lại</button>
+          </div>
+
+          <div class="q-text" id="qText"></div>
+          <div class="options-list" id="optionsList"></div>
+
+          <div class="explanation-box" id="explanationBox">
+            <h4 id="expTitle">Giải thích chi tiết</h4>
+            <p id="expText"></p>
+          </div>
+
+          <div class="q-footer">
+            <button type="button" class="btn-secondary" id="prevBtn" onclick="prevQuestion()">← Câu trước</button>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button type="button" class="btn-secondary" id="nextBtn" onclick="nextQuestion()">Câu tiếp →</button>
+              <button type="button" class="btn-danger" onclick="confirmSubmit()">Nộp bài &amp; Chấm điểm</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="sidebar-card">
+          <div class="progress-wrap">
+            <div class="progress-top">
+              <span>Tiến độ hoàn thành</span>
+              <span id="progressText">0 / 40</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+
+          <div class="legend">
+            <span><i class="dot" style="background:var(--bk-blue)"></i> Đã chọn</span>
+            <span><i class="dot" style="background:var(--success)"></i> Đúng</span>
+            <span><i class="dot" style="background:var(--danger)"></i> Sai</span>
+            <span><i class="dot" style="background:#f59e0b; border-radius:50%"></i> Đánh dấu</span>
+          </div>
+
+          <div class="nav-grid" id="navGrid"></div>
+
+          <button type="button" class="btn-primary" style="font-size:14px; padding:11px;" onclick="confirmSubmit()">
+            ✅ Hoàn thành &amp; Xem kết quả
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <section id="resultSection">
+      <div class="result-hero">
+        <h2 class="hero-title" id="resultHeading">Kết quả bài làm IM10001</h2>
+        <p class="hero-desc" id="resultSubtitle"></p>
+
+        <div class="score-grid">
+          <div class="score-box">
+            <div class="big" id="resCorrect">0/40</div>
+            <div class="lbl">Số câu trả lời đúng</div>
+          </div>
+          <div class="score-box">
+            <div class="big" id="resScale10">0.0</div>
+            <div class="lbl">Điểm thang 10</div>
+          </div>
+          <div class="score-box">
+            <div class="big" id="resScale4">0.0</div>
+            <div class="lbl">Quy đổi thang 4 (HCMUT)</div>
+          </div>
+          <div class="score-box">
+            <div class="big" id="resLetter">F</div>
+            <div class="lbl" id="resRank">Xếp loại</div>
+          </div>
+        </div>
+
+        <h3 style="font-size:16px; font-weight:800; margin-bottom:10px;">📊 Thống kê chi tiết theo từng File PDF</h3>
+        <div class="breakdown-list" id="breakdownList"></div>
+
+        <div class="result-actions">
+          <button type="button" class="btn-primary" style="width:auto;" onclick="startQuiz()">🔄 Làm lại bộ đề này</button>
+          <button type="button" class="btn-secondary" id="retryWrongBtn" onclick="retryWrongOnly()">🎯 Ôn riêng các câu làm sai</button>
+          <button type="button" class="btn-secondary" onclick="goHome()">🏠 Chọn chuyên đề khác</button>
+        </div>
+      </div>
+
+      <h3 style="font-size:18px; font-weight:800; margin-bottom:14px;">📝 Xem lại chi tiết từng câu hỏi &amp; đáp án</h3>
+      <div class="review-list" id="reviewList"></div>
+    </section>
+  </main>
+
+  <script>
+    const TOPICS = [
+      { id: "F00", short: "00. Giới thiệu môn học (L04)", full: "00_GTN_ Giới thiệu về môn học_L04.pdf" },
+      { id: "F01", short: "01. Giới thiệu Khoa SIM & CTĐT", full: "01_GTN_Giới thiệu về Khoa và CTĐT.pdf" },
+      { id: "F02", short: "02. CTĐT KTHTCN (ISE)", full: "02_GTN_Chương trình đào tạo KTHTCN.pdf" },
+      { id: "F04", short: "04. CTĐT Logistics & Chuỗi cung ứng", full: "04_GTN_Chương trình đào tạo LSCM.pdf" },
+      { id: "F05", short: "05. CTĐT Quản trị Kinh doanh", full: "05_GTN_Chương trình đào tạo QTKD.pdf" },
+      { id: "F06", short: "06. Tư duy Khởi nghiệp", full: "06_GTN_Entrepreneurial Mindset - Vietnam.pdf" },
+      { id: "F07", short: "07. Tinh thần Đại học", full: "07_GTN_Tinh thần đại học.pdf" },
+      { id: "F08", short: "08. CTĐT 2026 Quản lý Công nghiệp", full: "CTĐT2026_Quan ly cong nghiep_Handouts cho Sinh vien.pdf" }
+    ];
+
+    const QUESTION_BANK = [
+      // ==================== FILE 00: Giới thiệu môn học L04 (5 câu) ====================
+      {
+        id: 1,
+        topic: "F00",
+        q: "Theo đề cương môn Giới thiệu ngành (L04), tỷ trọng điểm Thi cuối kỳ và hình thức thi là gì?",
+        options: [
+          "60% tổng điểm; thi trắc nghiệm và tự luận trong 70 phút",
+          "50% tổng điểm; thi trắc nghiệm hoàn toàn trong 60 phút",
+          "70% tổng điểm; thi tự luận mở tài liệu trong 90 phút",
+          "40% tổng điểm; thi vấn đáp theo nhóm trong 45 phút"
+        ],
+        answer: 0,
+        exp: "Trong mục Hình thức đánh giá của tài liệu 00_GTN_Giới thiệu về môn học_L04.pdf, Thi cuối kỳ chiếm 60% với hình thức Trắc nghiệm và tự luận trong 70 phút."
+      },
+      {
+        id: 2,
+        topic: "F00",
+        q: "Cơ cấu điểm Bài tập lớn (chiếm 40% tổng điểm học phần) bao gồm các thành phần nào?",
+        options: [
+          "Báo cáo nhóm (30%) và Chuyên cần (10%)",
+          "Báo cáo nhóm (20%) và Bài tập cá nhân (20%)",
+          "Thuyết trình cá nhân (25%) và Kiểm tra giữa kỳ (15%)",
+          "Báo cáo nhóm (25%) và Bài tập cá nhân (15%)"
+        ],
+        answer: 1,
+        exp: "Bài tập lớn chiếm 40% tổng điểm, được chia đều thành Báo cáo nhóm (20%) và Bài tập cá nhân (20%). Sinh viên bỏ qua bất kỳ điểm thành phần nào đều sẽ bị rớt môn."
+      },
+      {
+        id: 3,
+        topic: "F00",
+        q: "Điều kiện bắt buộc về chuyên cần để sinh viên được dự thi cuối kỳ và xét đạt học phần là tham dự tối thiểu bao nhiêu % số giờ học trên lớp?",
+        options: [
+          "Tối thiểu 60% số giờ học trên lớp",
+          "Tối thiểu 70% số giờ học trên lớp",
+          "Tối thiểu 80% số giờ học trên lớp",
+          "Tối thiểu 90% số giờ học trên lớp"
+        ],
+        answer: 2,
+        exp: "Sinh viên bắt buộc phải tham dự tối thiểu 80% số giờ học trên lớp (bao gồm các buổi kiểm tra tại lớp và trình bày bài tập nhóm), đồng thời hoàn thành đầy đủ, đúng hạn mọi bài tập."
+      },
+      {
+        id: 4,
+        topic: "F00",
+        q: "Đối với bài báo cáo nộp trễ (khi đã có lý do chính đáng và được sự đồng ý của giảng viên), mức phạt điểm được quy định như thế nào?",
+        options: [
+          "Trừ 1 điểm cho mỗi ngày nộp trễ",
+          "Trừ 2 điểm cho mỗi ngày nộp trễ",
+          "Trừ 20% tổng số điểm của bài báo cáo",
+          "Không trừ điểm nếu trễ không quá 24 giờ"
+        ],
+        answer: 1,
+        exp: "Theo quy định trong tài liệu, bài nộp trễ không có lý do chính đáng sẽ không được chấp nhận; bài nộp trễ được giảng viên cho phép sẽ bị trừ 2 điểm cho mỗi ngày nộp trễ."
+      },
+      {
+        id: 5,
+        topic: "F00",
+        q: "Tài liệu học tập hàng tuần được đăng tải trên hệ thống nào, và lịch tiếp sinh viên giải đáp thắc mắc của giảng viên diễn ra vào thời gian/địa điểm nào?",
+        options: [
+          "Đăng trên Google Classroom; tiếp sinh viên thứ Tư (8h–11h) tại phòng 105-B10",
+          "Đăng trên BKEL hàng tuần; tiếp sinh viên 12h–15h thứ Ba tại phòng H6-803 (dãy BK-B6)",
+          "Đăng trên MS Teams; tiếp sinh viên 14h–17h thứ Năm tại phòng B4-201",
+          "Đăng trên cổng MyBK; tiếp sinh viên 9h–12h thứ Sáu tại thư viện H1"
+        ],
+        answer: 1,
+        exp: "Tài liệu được tải lên BKEL hàng tuần để sinh viên tải về, in ra và mang theo khi lên lớp. Giảng viên dành 3 giờ mỗi tuần từ 12g00 đến 15g00 thứ Ba tại phòng H6-803 dãy BK-B6 để giải đáp thắc mắc."
+      },
+
+      // ==================== FILE 01: Giới thiệu Khoa SIM và CTĐT (5 câu) ====================
+      {
+        id: 6,
+        topic: "F01",
+        q: "Văn phòng Khoa Quản lý Công nghiệp (School of Industrial Management - SIM) đặt tại phòng nào?",
+        options: [
+          "Phòng 105-B10",
+          "Phòng 201-B4",
+          "Phòng 305-A4",
+          "Phòng 803-H6"
+        ],
+        answer: 0,
+        exp: "Trong slide giới thiệu về Khoa (Our SIM - School of Industrial Management), địa chỉ Văn phòng Khoa là 105-B10."
+      },
+      {
+        id: 7,
+        topic: "F01",
+        q: "Bốn ngành đào tạo đại học chính thuộc Khoa Quản lý Công nghiệp (SIM) được giới thiệu trong bài giảng là gì?",
+        options: [
+          "Quản lý Công nghiệp; Kinh tế học; Tài chính - Ngân hàng; Marketing",
+          "Quản lý Công nghiệp; Kỹ thuật Hệ thống Công nghiệp; Logistics & Quản lý Chuỗi cung ứng; Quản trị Kinh doanh",
+          "Kỹ thuật Công nghiệp; Thương mại điện tử; Khoa học Dữ liệu; Quản trị Nhân lực",
+          "Quản trị Kinh doanh; Kế toán Kiểm toán; Logistics; Hệ thống Thông tin Quản lý"
+        ],
+        answer: 1,
+        exp: "Khoa SIM đào tạo 4 ngành chính: Industrial Management (QLCN), Industrial System Engineering (KTHTCN), Logistics and Supply Chain Management (LSCM), và Business Administration (QTKD)."
+      },
+      {
+        id: 8,
+        topic: "F01",
+        q: "Theo ví dụ quy đổi thang điểm 10 sang thang điểm 4 và điểm chữ tại HCMUT trong tài liệu, môn học đạt 3.5 điểm (thang 10) được xếp loại nào?",
+        options: [
+          "Điểm D (1.0) – Đạt",
+          "Điểm D+ (1.5) – Đạt có điều kiện",
+          "Điểm F (0.0) – Không đạt, phải học lại (fail, re-take)",
+          "Điểm C (2.0) – Trung bình"
+        ],
+        answer: 2,
+        exp: "Trong bảng ví dụ quy đổi học kỳ 3: Subject A đạt 3.5/10 tương ứng 0.0 (thang 4) và điểm chữ F (fail, re-take), trong khi 4.0/10 tương ứng điểm D (1.0 - pass)."
+      },
+      {
+        id: 9,
+        topic: "F01",
+        q: "Theo bảng ví dụ quy đổi điểm trong tài liệu Khoa SIM, các mức điểm thang 10 lần lượt là 8.4, 7.4 và 6.9 tương ứng với điểm chữ và thang 4 nào?",
+        options: [
+          "8.4: A (4.0) | 7.4: B+ (3.5) | 6.9: B (3.0)",
+          "8.4: B+ (3.5) | 7.4: B (3.0) | 6.9: C+ (2.5)",
+          "8.4: A- (3.7) | 7.4: B (3.0) | 6.9: C (2.0)",
+          "8.4: B+ (3.5) | 7.4: C+ (2.5) | 6.9: C (2.0)"
+        ],
+        answer: 1,
+        exp: "Theo ví dụ trong slide: 8.4 điểm → B+ (3.5); 7.4 điểm → B (3.0); 6.9 điểm → C+ (2.5); 4.0 điểm → D (1.0); 3.5 điểm → F (0.0)."
+      },
+      {
+        id: 10,
+        topic: "F01",
+        q: "Bài tập cá nhân về lập kế hoạch học tập 4 năm (Four-year study plan) trong tài liệu 01 yêu cầu sinh viên thực hiện bằng công cụ gì và gồm nội dung cốt lõi nào?",
+        options: [
+          "Viết bài luận Word 2000 từ về lịch sử Khoa SIM",
+          "Sử dụng bảng tính (Excel hoặc Google Sheets) để xác định hướng chuyên ngành, chọn môn phù hợp và xếp lịch từng học kỳ (gồm thực tập và các nhóm môn tự chọn)",
+          "Thiết kế slide PowerPoint giới thiệu về 1 doanh nghiệp sản xuất bất kỳ",
+          "Quay video phỏng vấn cựu sinh viên về phương pháp học đại học"
+        ],
+        answer: 1,
+        exp: "Phần Assignment yêu cầu mỗi sinh viên lập kế hoạch học tập 4 năm cá nhân trên bảng tính (Microsoft Excel hoặc Google Sheets) gồm: định hướng chuyên ngành (academic track), chọn môn phù hợp mục tiêu nghề nghiệp và lập lịch từng học kỳ (bao gồm thực tập và các khối tự chọn)."
+      },
+
+      // ==================== FILE 02: CTĐT KTHTCN (5 câu) ====================
+      {
+        id: 11,
+        topic: "F02",
+        q: "Mã ngành đào tạo và thời gian đào tạo chuẩn của ngành Kỹ thuật Hệ thống Công nghiệp (KTHTCN) tại HCMUT là gì?",
+        options: [
+          "Mã ngành 7510605 – 4,5 năm (9 học kỳ)",
+          "Mã ngành 7520118 – 4 năm (8 học kỳ)",
+          "Mã ngành 52510601 – 4 năm (8 học kỳ)",
+          "Mã ngành 7510601 – 3,5 năm (7 học kỳ)"
+        ],
+        answer: 1,
+        exp: "Ngành Kỹ thuật Hệ thống Công nghiệp có mã ngành 7520118, trình độ Đại học hệ chính quy, thời gian đào tạo 4 năm (8 học kỳ)."
+      },
+      {
+        id: 12,
+        topic: "F02",
+        q: "Ngành Kỹ thuật Hệ thống Công nghiệp tại ĐH Bách Khoa (đào tạo từ năm 1999) đã đạt các chứng nhận kiểm định chất lượng quốc tế nào?",
+        options: [
+          "ABET (2014–2020) và AACSB (2022–2028)",
+          "AUN-QA (2015–2020) và AQAS (2022–2028)",
+          "FIBAA (2016–2021) và ACBSP (2022–2027)",
+          "CTI (2015–2020) và EQUIS (2023–2028)"
+        ],
+        answer: 1,
+        exp: "Theo tài liệu CTĐT KTHTCN, ngành đã đạt kiểm định quốc tế AUN-QA giai đoạn 2015–2020 và AQAS giai đoạn 2022–2028."
+      },
+      {
+        id: 13,
+        topic: "F02",
+        q: "Điều kiện tốt nghiệp về tổng số tín chỉ và chuẩn ngoại ngữ đầu ra của CTĐT ngành KTHTCN là gì?",
+        options: [
+          "Hoàn thành 130 tín chỉ và đạt chuẩn ngoại ngữ bậc 3/6 khung NLNN Việt Nam (CTTA: IELTS 6.0, tạm đạt 5.5)",
+          "Hoàn thành 120 tín chỉ và đạt chuẩn ngoại ngữ bậc 2/6",
+          "Hoàn thành 145 tín chỉ và đạt IELTS tối thiểu 6.5 cho mọi chương trình",
+          "Hoàn thành 135 tín chỉ và không yêu cầu ngoại ngữ đầu ra"
+        ],
+        answer: 0,
+        exp: "Sinh viên ngành KTHTCN cần hoàn thành 130 tín chỉ (không tính GDQP và 2 học phần GDTC) và đạt chuẩn ngoại ngữ đầu ra bậc 3/6 (với Chương trình dạy và học bằng tiếng Anh là IELTS 6.0, tạm đạt 5.5)."
+      },
+      {
+        id: 14,
+        topic: "F02",
+        q: "Trong cấu trúc 130 tín chỉ của ngành KTHTCN, khối Học phần tốt nghiệp (10 tín chỉ) bao gồm những học phần nào?",
+        options: [
+          "Thực tập đại cương (2 TC) và Đồ án tốt nghiệp (8 TC)",
+          "Thực tập ngoài trường (4 TC) và Đồ án tốt nghiệp (6 TC)",
+          "Thực tập tốt nghiệp (5 TC) và Khóa luận tốt nghiệp (5 TC)",
+          "Đồ án KTHTCN 1 (2 TC), Đồ án KTHTCN 2 (2 TC) và Đồ án tốt nghiệp (6 TC)"
+        ],
+        answer: 1,
+        exp: "Khối F – Học phần tốt nghiệp của ngành KTHTCN gồm 10 tín chỉ: Thực tập ngoài trường (4 tín chỉ) và Đồ án tốt nghiệp (6 tín chỉ)."
+      },
+      {
+        id: 15,
+        topic: "F02",
+        q: "Gắn với Nghị quyết 57-NQ/TW và Danh mục công nghệ chiến lược quốc gia, ngành KTHTCN tại HCMUT định hướng tích hợp theo chuỗi nào?",
+        options: [
+          "Accounting – Finance – Marketing – HR – Sales",
+          "Industrial Engineering – Data – AI – Optimization – Smart Manufacturing",
+          "Mechanical Design – Civil Engineering – Architecture – Robotics",
+          "Branding – E-commerce – Social Media – Digital Advertising"
+        ],
+        answer: 1,
+        exp: "Chiến lược phát triển ngành KTHTCN nhấn mạnh định hướng tích hợp: Industrial Engineering – Data – AI – Optimization – Smart Manufacturing, gắn với AI, Big Data, Digital Twin, IoT, Robot và tự động hóa."
+      },
+
+      // ==================== FILE 04: CTĐT LSCM (5 câu) ====================
+      {
+        id: 16,
+        topic: "F04",
+        q: "Mã ngành và hai chuyên ngành đào tạo (Specializations) của ngành Logistics và Quản lý Chuỗi cung ứng (LSCM) tại HCMUT là gì?",
+        options: [
+          "Mã ngành 7510605; 2 chuyên ngành: Logistics & Quản lý Chuỗi cung ứng và Drone Logistics & Chuỗi cung ứng",
+          "Mã ngành 7520118; 2 chuyên ngành: Vận tải biển và Quản trị Kho bãi",
+          "Mã ngành 7510605; 2 chuyên ngành: Xuất nhập khẩu và Hải quan quốc tế",
+          "Mã ngành 52510601; 2 chuyên ngành: Chuỗi cung ứng xanh và Thương mại điện tử"
+        ],
+        answer: 0,
+        exp: "Ngành Logistics và Quản lý Chuỗi cung ứng có mã ngành 7510605 (đào tạo 4 năm) gồm 2 chuyên ngành: (1) Logistics và Quản lý Chuỗi cung ứng; (2) Drone Logistics và Chuỗi cung ứng."
+      },
+      {
+        id: 17,
+        topic: "F04",
+        q: "Phát biểu nào sau đây phân biệt ĐÚNG bản chất giữa Logistics và Chuỗi cung ứng (Supply Chain) theo tài liệu LSCM?",
+        options: [
+          "Logistics có phạm vi rộng và mang tính chiến lược hơn Chuỗi cung ứng",
+          "Logistics là một phần cốt lõi của chuỗi cung ứng (vận chuyển, tồn kho, kho bãi), còn Chuỗi cung ứng mang tính chiến lược, phạm vi rộng hơn (tìm nguồn, thu mua, sản xuất, kết nối nhiều đầu mối và logistics)",
+          "Logistics chỉ phục vụ doanh nghiệp thương mại, còn Chuỗi cung ứng chỉ dùng trong nhà máy sản xuất",
+          "Logistics và Chuỗi cung ứng là hai khái niệm hoàn toàn đồng nghĩa, không có sự khác biệt"
+        ],
+        answer: 1,
+        exp: "Tài liệu khẳng định: Logistics là một phần cốt lõi của chuỗi cung ứng (tập trung thực thi vi mô: vận tải, kho bãi, tồn kho để giao đúng sản phẩm, đúng nơi, đúng lúc với chi phí tối ưu); Chuỗi cung ứng mang tầm nhìn chiến lược vĩ mô, phạm vi rộng hơn."
+      },
+      {
+        id: 18,
+        topic: "F04",
+        q: "Ba môn học bắt buộc (9 tín chỉ) thuộc Phân nhánh Chuyên ngành 2 'Drone Logistics và Chuỗi cung ứng' gồm những môn nào?",
+        options: [
+          "Mô phỏng sự kiện rời rạc; Thiết kế nhà kho; Quản lý tồn kho",
+          "Tối ưu hóa giao hàng bằng drone; Thiết kế mạng lưới và vị trí Vertiport; Drone và GIS trong Logistics",
+          "Lập trình Robot tự hành; Vận tải hàng không quốc tế; Quản trị Hải quan",
+          "Kỹ thuật chế tạo máy bay; An toàn hàng không; Bảo trì thiết bị bay"
+        ],
+        answer: 1,
+        exp: "Chuyên ngành 2 (Drone Logistics và Chuỗi cung ứng) hướng đến logistics thế hệ mới ứng dụng hàng không không người lái, gồm 3 môn bắt buộc: Tối ưu hóa giao hàng bằng drone, Thiết kế mạng lưới và vị trí Vertiport, Drone và GIS trong Logistics."
+      },
+      {
+        id: 19,
+        topic: "F04",
+        q: "Ba môn học bắt buộc (9 tín chỉ) thuộc Phân nhánh Chuyên ngành 1 'Logistics và Quản lý Chuỗi cung ứng' tập trung tối ưu kho bãi & tồn kho truyền thống là gì?",
+        options: [
+          "Vận trù học; Kiểm soát chất lượng; Kỹ thuật hệ thống",
+          "Mô phỏng hệ thống sự kiện rời rạc; Thiết kế & vận hành nhà kho; Quản lý tồn kho trong chuỗi cung ứng",
+          "Kinh tế lượng; Marketing quốc tế; Thanh toán quốc tế",
+          "Tối ưu hóa giao hàng bằng drone; Học máy trong Logistics; Hoạch định chuỗi cung ứng"
+        ],
+        answer: 1,
+        exp: "Chuyên ngành 1 (Logistics và Quản lý Chuỗi cung ứng) gồm 3 môn bắt buộc (9 TC): Mô phỏng hệ thống sự kiện rời rạc, Thiết kế & vận hành nhà kho, và Quản lý tồn kho trong chuỗi cung ứng."
+      },
+      {
+        id: 20,
+        topic: "F04",
+        q: "Trong cấu trúc CTĐT ngành LSCM, số tín chỉ của Khối Cơ sở ngành và Học phần Tốt nghiệp lần lượt là bao nhiêu?",
+        options: [
+          "Khối Cơ sở ngành: 31 tín chỉ; Học phần Tốt nghiệp: 11 tín chỉ (Thực tập 5 TC + Đồ án tốt nghiệp 6 TC)",
+          "Khối Cơ sở ngành: 25 tín chỉ; Học phần Tốt nghiệp: 10 tín chỉ (Thực tập 4 TC + Đồ án 6 TC)",
+          "Khối Cơ sở ngành: 40 tín chỉ; Học phần Tốt nghiệp: 8 tín chỉ (Thực tập 2 TC + Đồ án 6 TC)",
+          "Khối Cơ sở ngành: 20 tín chỉ; Học phần Tốt nghiệp: 12 tín chỉ (Thực tập 6 TC + Đồ án 6 TC)"
+        ],
+        answer: 0,
+        exp: "CTĐT LSCM phân bổ: Khối Cơ sở ngành (31 TC), Khối Kiến thức Ngành chung (11 TC), Phân nhánh Chuyên ngành (9 TC bắt buộc), và Học phần Tốt nghiệp (11 TC gồm Thực tập tốt nghiệp 5 TC và Đồ án tốt nghiệp Logistics 6 TC)."
+      },
+
+      // ==================== FILE 05: CTĐT Quản trị Kinh doanh (5 câu) ====================
+      {
+        id: 21,
+        topic: "F05",
+        q: "Theo bảng Thông tin chung của CTĐT Cử nhân Quản trị Kinh doanh (QTKD), mã ngành, thời gian đào tạo chuẩn và tổng số tín chỉ là bao nhiêu?",
+        options: [
+          "Mã ngành 52 51 06 01 – 4 năm (8 học kỳ) – 131 tín chỉ",
+          "Mã ngành 7520118 – 4 năm (8 học kỳ) – 130 tín chỉ",
+          "Mã ngành 7510605 – 4 năm (8 học kỳ) – 128 tín chỉ",
+          "Mã ngành 7340101 – 3,5 năm (7 học kỳ) – 120 tín chỉ"
+        ],
+        answer: 0,
+        exp: "Trong bảng General Information của tài liệu 05_GTN_Chương trình đào tạo QTKD.pdf: Mã ngành 52 51 06 01, thời gian đào tạo tiêu chuẩn 4 năm (8 học kỳ), tổng số tín chỉ là 131 tín chỉ."
+      },
+      {
+        id: 22,
+        topic: "F05",
+        q: "Chương trình Cử nhân Quản trị Kinh doanh (Bachelor of Business Administration) tại HCMUT đào tạo hai chuyên ngành nào?",
+        options: [
+          "Quản trị Tài chính và Quản trị Nhân sự",
+          "Quản trị Kinh doanh (Business Administration) và Kinh doanh Kỹ thuật số / Kinh doanh số (Digital Business)",
+          "Marketing số và Quản trị Chuỗi cung ứng",
+          "Khởi nghiệp sáng tạo và Thương mại quốc tế"
+        ],
+        answer: 1,
+        exp: "CTĐT Cử nhân Quản trị Kinh doanh tại Khoa SIM gồm 2 chuyên ngành: Quản trị Kinh doanh (Business Administration) và Kinh doanh Kỹ thuật số / Kinh doanh số (Digital Business)."
+      },
+      {
+        id: 23,
+        topic: "F05",
+        q: "Trong tài liệu CTĐT Quản trị Kinh doanh, khái niệm 'Tín chỉ của môn học' (course credit) được định nghĩa chính xác là gì?",
+        options: [
+          "Số lượng bài kiểm tra bắt buộc trong một học kỳ",
+          "Đơn vị dùng để đo lường các yêu cầu về nỗ lực/thời gian của môn học",
+          "Mức học phí cố định cho từng phòng thí nghiệm",
+          "Điểm thưởng cộng thêm khi sinh viên tham gia hoạt động ngoại khóa"
+        ],
+        answer: 1,
+        exp: "Tài liệu nêu rõ: Tín chỉ của môn học (tín chỉ hoặc 'đơn vị học trình' – course credit) là đơn vị dùng đo lường các yêu cầu về nỗ lực/thời gian của môn học."
+      },
+      {
+        id: 24,
+        topic: "F05",
+        q: "Trong hệ thống Chuẩn đầu ra chương trình QTKD, SO.4 yêu cầu sinh viên thể hiện năng lực nổi bật nào?",
+        options: [
+          "Thiết kế dây chuyền cơ khí tự động hóa trong nhà máy",
+          "Thể hiện các kỹ năng mô hình hóa và phân tích dữ liệu (sử dụng thành thạo công cụ số, đặc biệt là AI, phần mềm định lượng/thống kê) để ra quyết định kinh doanh trong bối cảnh chuyển đổi số toàn cầu",
+          "Trực tiếp lập trình hệ điều hành và thiết kế vi mạch bán dẫn",
+          "Soạn thảo văn bản luật và tranh tụng tại tòa án kinh tế"
+        ],
+        answer: 1,
+        exp: "SO.4 của ngành QTKD nhấn mạnh kỹ năng mô hình hóa và phân tích dữ liệu để hỗ trợ ra quyết định kinh doanh, trong đó SO.4.1 yêu cầu kết hợp và sử dụng thành thạo công cụ số, đặc biệt là AI và phần mềm định lượng, thống kê."
+      },
+      {
+        id: 25,
+        topic: "F05",
+        q: "Định hướng đào tạo của CTĐT Cử nhân ngành Quản trị Kinh doanh tại HCMUT là gì?",
+        options: [
+          "Định hướng nghiên cứu hàn lâm thuần túy, chỉ tập trung lý thuyết kinh tế vĩ mô",
+          "Định hướng ứng dụng, đào tạo nhân lực có kiến thức lý thuyết sâu rộng và thực tế vững chắc nhằm quản trị, vận hành các loại hình doanh nghiệp trong kỷ nguyên số",
+          "Định hướng đào tạo nghề ngắn hạn chuyên về bán hàng trực tiếp",
+          "Định hướng kỹ thuật sản xuất cơ khí thuần túy không bao gồm Marketing và Tài chính"
+        ],
+        answer: 1,
+        exp: "CTĐT Cử nhân QTKD được xây dựng theo định hướng ứng dụng, trang bị nền tảng marketing, tài chính, nhân lực, hệ thống thông tin, chiến lược và vận hành, đồng thời nhấn mạnh năng lực ứng dụng AI và ra quyết định dựa trên dữ liệu."
+      },
+
+      // ==================== FILE 06: Tư duy Khởi nghiệp (5 câu) ====================
+      {
+        id: 26,
+        topic: "F06",
+        q: "Trong bài giảng 'Tư duy Khởi nghiệp (Entrepreneurial Mindset)' của GV Phạm Tiến Minh, công cụ nào nằm trong 6 nội dung chính của bài giảng giúp thiết kế giá trị phù hợp với khách hàng?",
+        options: [
+          "Ma trận BCG (BCG Growth-Share Matrix)",
+          "Khung đề xuất giá trị (Value Proposition Canvas)",
+          "Sơ đồ xương cá Ishikawa",
+          "Biểu đồ Gantt (Gantt Chart)"
+        ],
+        answer: 1,
+        exp: "Đề cương bài giảng gồm 6 mục: Tư duy là gì; Tư duy & Kỹ năng; Tư duy khởi nghiệp là gì; Tư duy & Hành vi; Tầm quan trọng của Tư duy khởi nghiệp; và Khung đề xuất giá trị (Value Proposition Canvas)."
+      },
+      {
+        id: 27,
+        topic: "F06",
+        q: "Theo câu nói nổi tiếng của Ian Cameron (Managing Director, The McQuaig Institute) được trích dẫn trong phần 'Mindset vs Skillset', doanh nghiệp thường tuyển dụng và sa thải nhân sự dựa trên cấp độ nào?",
+        options: [
+          "Tuyển dụng dựa trên Cấp độ 3, nhưng sa thải ở Cấp độ 1 & 2",
+          "Tuyển dụng dựa trên Cấp độ 1 & 2 (kiến thức, kỹ năng), nhưng sa thải ở Cấp độ 3 (tư duy, thái độ)",
+          "Chỉ tuyển dụng và sa thải hoàn toàn dựa trên bằng cấp học thuật",
+          "Tuyển dụng dựa trên thâm niên và sa thải dựa trên độ tuổi"
+        ],
+        answer: 1,
+        exp: "Trích dẫn nguyên văn trong slide: 'Doanh nghiệp tuyển dụng dựa trên Cấp độ 1 & 2… nhưng sa thải ở Cấp độ 3' – nhấn mạnh tầm quan trọng quyết định của Mindset (tư duy/thái độ) so với Skillset."
+      },
+      {
+        id: 28,
+        topic: "F06",
+        q: "Theo bảng diễn giải kết quả bài trắc nghiệm tư duy (Mindset Quiz – Positivity Guides, 20 câu) trong bài giảng, khoảng điểm nào phản ánh 'Tư duy phát triển mạnh (Strong Growth mindset)'?",
+        options: [
+          "0 – 10 điểm",
+          "11 – 16 điểm",
+          "17 – 21 điểm",
+          "22 – 30 điểm"
+        ],
+        answer: 3,
+        exp: "Thang điểm Mindset Quiz trong tài liệu: 0–10 (Tư duy cố định mạnh); 11–16 (Thiên về cố định, có yếu tố phát triển); 17–21 (Thiên về phát triển, có yếu tố cố định); 22–30 (Tư duy phát triển mạnh)."
+      },
+      {
+        id: 29,
+        topic: "F06",
+        q: "Theo nội dung về 'Fixed vs. Growth Mindset', đâu là dấu hiệu điển hình của người sở hữu Tư duy phát triển (Growth Mindset)?",
+        options: [
+          "Tin rằng trí thông minh và năng lực là bẩm sinh, cố định và không thể thay đổi",
+          "Né tránh thử thách vì sợ thất bại sẽ làm lộ điểm yếu của bản thân",
+          "Tin rằng mỗi người đều có thể thay đổi, phát triển qua thực hành và trải nghiệm; sẵn sàng vượt giới hạn bản thân và kiên trì khi gặp khó khăn",
+          "Chỉ làm những công việc quen thuộc đã biết chắc chắn kết quả thành công"
+        ],
+        answer: 2,
+        exp: "Bài giảng khẳng định tư duy hoàn toàn có thể thay đổi qua thực hành và trải nghiệm. Sẵn sàng vượt giới hạn bản thân và kiên trì ngay cả khi mọi việc chưa thuận lợi là dấu hiệu điển hình của Growth Mindset."
+      },
+      {
+        id: 30,
+        topic: "F06",
+        q: "Vì sao bài giảng nhấn mạnh tầm quan trọng của Tư duy Khởi nghiệp (Entrepreneurial Mindset) đối với sinh viên ngành quản lý và kỹ thuật?",
+        options: [
+          "Vì mọi sinh viên tốt nghiệp bắt buộc phải tự mở công ty riêng ngay lập tức",
+          "Vì nhà tuyển dụng ngày nay kỳ vọng kỹ sư/nhân viên phải có tư duy khởi nghiệp thực sự (chủ động, đổi mới, tạo giá trị) ngay cả khi làm việc trong doanh nghiệp",
+          "Vì tư duy khởi nghiệp giúp sinh viên không cần học các môn kỹ năng chuyên môn",
+          "Vì tư duy khởi nghiệp chỉ cần thiết cho vị trí Giám đốc điều hành (CEO)"
+        ],
+        answer: 1,
+        exp: "Slide nêu bật thông điệp: 'Nhà tuyển dụng kỳ vọng kỹ sư/nhân viên có một tư duy khởi nghiệp THỰC SỰ' – tức tinh thần chủ động nhận diện cơ hội, giải quyết vấn đề và tạo ra giá trị mới."
+      },
+
+      // ==================== FILE 07: Tinh thần Đại học (5 câu) ====================
+      {
+        id: 31,
+        topic: "F07",
+        q: "Theo tư tưởng giáo dục đại học Phương Tây của Wilhelm von Humboldt (1767–1835), đâu KHÔNG phải là một trong 4 nguyên lý cốt lõi được đề cập trong bài giảng?",
+        options: [
+          "Tự do học thuật (trong khuôn khổ đạo đức và pháp luật)",
+          "Thống nhất giữa nghiên cứu và giảng dạy",
+          "Tinh thần khoa học và Tự chủ của người học",
+          "Ghi nhớ thụ động tri thức có sẵn và chờ giảng viên hướng dẫn từng bước"
+        ],
+        answer: 3,
+        exp: "Wilhelm von Humboldt đề cao 4 trụ cột: Tự do học thuật, Thống nhất giữa nghiên cứu và giảng dạy, Tinh thần khoa học, và Tự chủ của người học (sinh viên không chờ hướng dẫn từng bước mà tự xác định vấn đề và kiểm chứng bằng chứng)."
+      },
+      {
+        id: 32,
+        topic: "F07",
+        q: "Trong triết lý giáo dục Phương Đông, tư tưởng 'Tri hành hợp nhất' (Unity of Knowledge and Action) mang hàm ý cốt lõi nào?",
+        options: [
+          "Chỉ cần tập trung học thuộc lý thuyết sâu rộng, thực hành là việc thứ yếu",
+          "Giá trị của tri thức được thể hiện thông qua thực hành; hiểu nguyên tắc đạo đức mà không áp dụng vào công việc và đời sống thì việc học vẫn chưa trọn vẹn",
+          "Hành động theo cảm tính mà không cần dựa trên nền tảng tri thức",
+          "Tách biệt hoàn toàn việc học tại giảng đường với đạo đức ngoài xã hội"
+        ],
+        answer: 1,
+        exp: "Slide 'Tri hành hợp nhất' nhấn mạnh: The value of knowledge is demonstrated through practice. Hiểu một nguyên tắc đạo đức mà không áp dụng vào công việc và đời sống nghĩa là việc học vẫn chưa trọn vẹn."
+      },
+      {
+        id: 33,
+        topic: "F07",
+        q: "Theo tư tưởng 'Phương Đông: Học để tu dưỡng' trong bài giảng, bốn bước nền tảng người học đại học cần rèn luyện là gì?",
+        options: [
+          "Cách vật – Trí tri – Thành ý – Chính tâm",
+          "Đọc nhanh – Ghi nhớ – Thi cử – Tốt nghiệp",
+          "Kế hoạch – Tổ chức – Lãnh đạo – Kiểm soát",
+          "Quan sát – Giả thuyết – Thí nghiệm – Kết luận"
+        ],
+        answer: 0,
+        exp: "Tài liệu nêu 4 bước nền tảng: Cách vật (tiếp cận và nhận thức sự vật), Trí tri (đạt được tri thức về sự vật), Thành ý (làm cho ý mình thành thực), và Chính tâm (làm cho tâm ngay thẳng)."
+      },
+      {
+        id: 34,
+        topic: "F07",
+        q: "Trong bài tập MQ 'Bài kiểm tra khi không ai nhìn thấy (The invisible test)', trước khi nộp một bài tập, sinh viên nên tự hỏi 3 câu hỏi nào?",
+        options: [
+          "Bài này có dài không? Có đẹp mắt không? Có kịp nộp trước nửa đêm không?",
+          "Đây có thực sự là công việc của tôi không? Tôi đã ghi nhận đóng góp của người khác chưa? Tôi có thể bảo vệ từng luận điểm quan trọng không?",
+          "Bài này có giống bài của bạn cùng lớp không? Có nhiều trích dẫn tiếng Anh không? Có dùng biểu đồ màu sắc không?",
+          "Giảng viên có kiểm tra đạo văn không? Điểm tối đa là bao nhiêu? Nhóm khác làm thế nào?"
+        ],
+        answer: 1,
+        exp: "Bài tập MQ (The invisible test) yêu cầu tự hỏi 3 câu trước khi nộp bài: (1) Đây có thực sự là công việc của tôi không? (2) Tôi đã ghi nhận đóng góp của người khác chưa? (3) Tôi có thể bảo vệ từng luận điểm quan trọng không? Chính trực là thói quen hình thành từ những lựa chọn nhỏ lặp đi lặp lại."
+      },
+      {
+        id: 35,
+        topic: "F07",
+        q: "Trong mô hình 'Con người toàn diện – Tám khía cạnh' (IQ, EQ, SQ, AQ, CQ, PQ, MQ, LQ), mục tiêu rèn luyện và 4 trụ cột học tập được tổng kết cuối bài giảng là gì?",
+        options: [
+          "Mục tiêu là sự hoàn hảo tuyệt đối (perfection) ở cả 8 chỉ số; 4 trụ cột là Học – Thi – Điểm cao – Bằng giỏi",
+          "Mục tiêu là sự tích hợp (integration), không phải sự hoàn hảo (perfection); 4 trụ cột là Học để biết · Học để làm · Học để chung sống · Học để trở thành",
+          "Chỉ cần phát triển tối đa IQ và bỏ qua các khía cạnh PQ, SQ, MQ",
+          "Bốn năm đại học chỉ là sự chuẩn bị duy nhất cho một công việc đầu tiên"
+        ],
+        answer: 1,
+        exp: "Bài giảng nhấn mạnh: 'The goal is integration, not perfection' (Mục tiêu là sự tích hợp, không phải sự hoàn hảo), gắn với 4 trụ cột UNESCO (Học để biết, Học để làm, Học để chung sống, Học để trở thành) và thông điệp HỌC - TRƯỞNG THÀNH - ĐÓNG GÓP."
+      },
+
+      // ==================== FILE 08: CTĐT 2026 Quản lý Công nghiệp (5 câu) ====================
+      {
+        id: 36,
+        topic: "F08",
+        q: "Theo Handout CTĐT 2026, chương trình Cử nhân ngành Quản lý Công nghiệp (Bachelor's Program in Industrial Management) gồm hai chuyên ngành nào?",
+        options: [
+          "Quản lý Công nghiệp (Industrial Management) và Quản lý Vận hành & Chuỗi cung ứng (Operations & Supply Chain Management)",
+          "Quản trị Kinh doanh và Kinh doanh số",
+          "Kỹ thuật Hệ thống Công nghiệp và Drone Logistics",
+          "Quản trị Dự án và Tài chính Doanh nghiệp"
+        ],
+        answer: 0,
+        exp: "Trang bìa Handout CTĐT 2026 ghi rõ: Bachelor's Program in Industrial Management – Two Specializations: Industrial Management and Operations & Supply Chain Management."
+      },
+      {
+        id: 37,
+        topic: "F08",
+        q: "Theo mục 1 (Mục tiêu CTĐT / Program Objectives) của Handout CTĐT 2026, chương trình Cử nhân Quản lý Công nghiệp được thiết kế theo định hướng nào và hướng tới bối cảnh gì?",
+        options: [
+          "Định hướng nghiên cứu thuần túy về kinh tế học cổ điển, tách rời công nghệ",
+          "Định hướng ứng dụng; trang bị kiến thức vận hành – quản lý, tư duy hệ thống, phân tích phản biện, khởi nghiệp đổi mới sáng tạo, thích ứng chuyển đổi số trong bối cảnh phát triển bền vững dựa trên công nghệ, kinh tế số và toàn cầu hóa",
+          "Định hướng đào tạo kỹ thuật viên vận hành máy móc cơ khí chuyên sâu",
+          "Định hướng thương mại điện tử ngắn hạn không bao gồm quản lý sản xuất"
+        ],
+        answer: 1,
+        exp: "Mục 1 của Handout CTĐT 2026 nêu rõ: CTĐT cử nhân ngành QLCN theo định hướng ứng dụng, đào tạo người lao động có kiến thức lý thuyết sâu rộng, thực tế vững chắc về vận hành và quản lý, cùng tư duy hệ thống, thích ứng chuyển đổi số, đạo đức nghề nghiệp trong bối cảnh phát triển bền vững dựa trên công nghệ, kinh tế số và toàn cầu hóa."
+      },
+      {
+        id: 38,
+        topic: "F08",
+        q: "Theo chuẩn đầu ra S.O.2.1 của CTĐT 2026 ngành QLCN, sinh viên cần phân tích vấn đề quản lý công nghiệp qua lăng kính của 6 chức năng cốt lõi nào?",
+        options: [
+          "Kinh tế, Kế toán - Tài chính, Marketing, Vận hành, Chuỗi cung ứng, Hệ thống thông tin",
+          "Cơ khí, Điện tử, Xây dựng, Hóa học, Môi trường, Vật liệu",
+          "Luật thương mại, Quan hệ công chúng, Du lịch, Khách sạn, Bảo hiểm, Ngân hàng",
+          "Tuyển dụng, Đào tạo, Tiền lương, Văn hóa doanh nghiệp, Pháp chế, Hành chính"
+        ],
+        answer: 0,
+        exp: "S.O.2.1 nêu chính xác 6 chức năng cốt lõi: Kinh tế (Economics), Kế toán - Tài chính (Accounting - Finance), Marketing, Vận hành (Operations), Chuỗi cung ứng (Supply Chain), và Hệ thống thông tin (Information Systems)."
+      },
+      {
+        id: 39,
+        topic: "F08",
+        q: "Chuẩn đầu ra S.O.2.2 và S.O.6.2 của ngành Quản lý Công nghiệp (CTĐT 2026) lần lượt đề cập đến nội dung nào?",
+        options: [
+          "S.O.2.2: Vận hành máy CNC | S.O.6.2: Rèn luyện thể chất",
+          "S.O.2.2: Phân tích vấn đề liên quan đến sự tương quan giữa hai hoặc nhiều chức năng của doanh nghiệp | S.O.6.2: Thể hiện sự quan tâm đến tinh thần khởi nghiệp và đổi mới sáng tạo trong môi trường toàn cầu",
+          "S.O.2.2: Viết báo cáo tài chính kiểm toán | S.O.6.2: Quản lý nhân sự đa quốc gia",
+          "S.O.2.2: Thiết kế bao bì sản phẩm | S.O.6.2: Nghiên cứu thị trường nội địa"
+        ],
+        answer: 1,
+        exp: "S.O.2.2 nhấn mạnh khả năng phân tích sự tương quan liên chức năng (interrelationship among two or more functional areas), còn S.O.6.2 là sự quan tâm đến tinh thần khởi nghiệp và đổi mới sáng tạo trong môi trường toàn cầu."
+      },
+      {
+        id: 40,
+        topic: "F08",
+        q: "Trong danh mục Cơ hội nghề nghiệp (Career Opportunities) của ngành Quản lý Công nghiệp (CTĐT 2026), vị trí nào có nhiệm vụ chính là 'giảm lãng phí và nâng cao hiệu quả sản xuất'?",
+        options: [
+          "Chuyên viên mua hàng / thu mua (Purchasing/Procurement Specialist)",
+          "Chuyên viên Lean Manufacturing (Lean Manufacturing Specialist)",
+          "Chuyên viên phân tích kinh doanh / dữ liệu (Business/Data Analyst)",
+          "Quản lý kho vận / logistics (Warehouse/Logistics Manager)"
+        ],
+        answer: 1,
+        exp: "Trong bảng Cơ hội nghề nghiệp của Handout CTĐT 2026: Lean Manufacturing Specialist (Chuyên viên Lean Manufacturing) có nhiệm vụ giảm lãng phí và nâng cao hiệu quả sản xuất."
+      }
+    ];
+
+    let selectedMode = "practice";
+    let activeQuestions = [];
+    let userAnswers = {};
+    let flaggedIds = new Set();
+    let currentIdx = 0;
+    let isSubmitted = false;
+    let timerInterval = null;
+    let secondsLeft = 40 * 60;
+
+    (function init() {
+      const select = document.getElementById("topicSelect");
+      const grid = document.getElementById("topicsOverview");
+
+      TOPICS.forEach((t) => {
+        const count = QUESTION_BANK.filter((q) => q.topic === t.id).length;
+        const opt = document.createElement("option");
+        opt.value = t.id;
+        opt.textContent = `${t.short} (${count} câu)`;
+        select.appendChild(opt);
+
+        const chip = document.createElement("div");
+        chip.className = "topic-chip";
+        chip.title = "Bấm để ôn riêng file này";
+        chip.innerHTML = `<span>${t.short}</span><em>${count} câu</em>`;
+        chip.onclick = () => {
+          select.value = t.id;
+          startQuiz();
+        };
+        grid.appendChild(chip);
+      });
+
+      const savedTheme = localStorage.getItem("im10001_theme");
+      if (savedTheme === "dark") {
+        document.body.classList.add("dark");
+        document.getElementById("themeBtn").textContent = "☀️ Giao diện sáng";
+      }
+
+      const best = localStorage.getItem("im10001_best");
+      if (best) {
+        document.getElementById("bestScoreStat").textContent = best + "/10";
+      }
+    })();
+
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      localStorage.setItem("im10001_theme", isDark ? "dark" : "light");
+      document.getElementById("themeBtn").textContent = isDark ? "☀️ Giao diện sáng" : "🌙 Giao diện tối";
+    }
+
+    function setMode(mode) {
+      selectedMode = mode;
+      document.getElementById("modePractice").classList.toggle("active", mode === "practice");
+      document.getElementById("modeExam").classList.toggle("active", mode === "exam");
+    }
+
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function prepareQuestions(baseList) {
+      const doShuffle = document.getElementById("shuffleCheck").checked;
+      let list = baseList.map((q) => {
+        const optionObjects = q.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.answer
+        }));
+        const finalOptions = doShuffle ? shuffleArray(optionObjects) : optionObjects;
+        const correctIdx = finalOptions.findIndex((o) => o.isCorrect);
+        return {
+          ...q,
+          displayOptions: finalOptions.map((o) => o.text),
+          displayAnswer: correctIdx
+        };
+      });
+      if (doShuffle) {
+        list = shuffleArray(list);
+      }
+      return list;
+    }
+
+    function startQuiz(customList = null) {
+      stopTimer();
+      const topicVal = document.getElementById("topicSelect").value;
+      let sourceList = customList;
+      if (!sourceList) {
+        sourceList = topicVal === "ALL"
+          ? QUESTION_BANK
+          : QUESTION_BANK.filter((q) => q.topic === topicVal);
+      }
+
+      activeQuestions = prepareQuestions(sourceList);
+      userAnswers = {};
+      flaggedIds = new Set();
+      currentIdx = 0;
+      isSubmitted = false;
+
+      document.getElementById("homeSection").style.display = "none";
+      document.getElementById("resultSection").style.display = "none";
+      document.getElementById("quizSection").style.display = "block";
+      document.getElementById("homeBtn").style.display = "inline-block";
+
+      if (selectedMode === "exam") {
+        secondsLeft = activeQuestions.length * 60;
+        startTimer();
+      } else {
+        document.getElementById("timerPill").classList.remove("active", "urgent");
+      }
+
+      renderNav();
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function startTimer() {
+      const pill = document.getElementById("timerPill");
+      pill.classList.add("active");
+      pill.classList.remove("urgent");
+      updateTimerDisplay();
+
+      timerInterval = setInterval(() => {
+        secondsLeft--;
+        updateTimerDisplay();
+        if (secondsLeft <= 120) {
+          pill.classList.add("urgent");
+        }
+        if (secondsLeft <= 0) {
+          stopTimer();
+          alert("Hết thời gian làm bài! Hệ thống sẽ tự động nộp bài của bạn.");
+          submitQuiz();
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(secondsLeft / 60);
+      const s = secondsLeft % 60;
+      document.getElementById("timerText").textContent =
+        String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    function getTopicLabel(topicId) {
+      const t = TOPICS.find((x) => x.id === topicId);
+      return t ? t.short : topicId;
+    }
+
+    function getTopicFull(topicId) {
+      const t = TOPICS.find((x) => x.id === topicId);
+      return t ? t.full : topicId;
+    }
+
+    function renderQuestion() {
+      const q = activeQuestions[currentIdx];
+      const total = activeQuestions.length;
+
+      document.getElementById("qCounter").textContent = `Câu ${currentIdx + 1} / ${total}`;
+      document.getElementById("qSource").textContent = `📄 ${getTopicLabel(q.topic)}`;
+      document.getElementById("qText").textContent = q.q;
+
+      const flagBtn = document.getElementById("flagBtn");
+      const isFlagged = flaggedIds.has(q.id);
+      flagBtn.classList.toggle("flagged", isFlagged);
+      flagBtn.textContent = isFlagged ? "🚩 Đã đánh dấu" : "🚩 Đánh dấu xem lại";
+
+      const chosen = userAnswers[q.id];
+      const showImmediate = selectedMode === "practice" && chosen !== undefined;
+
+      const optList = document.getElementById("optionsList");
+      optList.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      q.displayOptions.forEach((text, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+
+        if (showImmediate) {
+          btn.disabled = true;
+          if (idx === q.displayAnswer) {
+            btn.classList.add("correct");
+          } else if (idx === chosen && idx !== q.displayAnswer) {
+            btn.classList.add("wrong");
+          }
+        } else if (chosen === idx) {
+          btn.classList.add("selected");
+        }
+
+        btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${text}</span>`;
+        btn.onclick = () => selectOption(idx);
+        optList.appendChild(btn);
+      });
+
+      const expBox = document.getElementById("explanationBox");
+      if (showImmediate) {
+        expBox.classList.add("show");
+        const ok = chosen === q.displayAnswer;
+        document.getElementById("expTitle").textContent = ok
+          ? "✅ Chính xác! — Giải thích:"
+          : `❌ Chưa chính xác (Đáp án đúng: ${letters[q.displayAnswer]}) — Giải thích:`;
+        document.getElementById("expText").innerHTML = `${q.exp}<br><small style="opacity:.8">Nguồn tài liệu: <strong>${getTopicFull(q.topic)}</strong></small>`;
+      } else {
+        expBox.classList.remove("show");
+      }
+
+      document.getElementById("prevBtn").disabled = currentIdx === 0;
+      document.getElementById("nextBtn").disabled = currentIdx === total - 1;
+
+      updateProgress();
+      renderNav();
+    }
+
+    function selectOption(idx) {
+      const q = activeQuestions[currentIdx];
+      if (selectedMode === "practice" && userAnswers[q.id] !== undefined) return;
+      userAnswers[q.id] = idx;
+      renderQuestion();
+    }
+
+    function toggleFlag() {
+      const q = activeQuestions[currentIdx];
+      if (flaggedIds.has(q.id)) flaggedIds.delete(q.id);
+      else flaggedIds.add(q.id);
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIdx > 0) {
+        currentIdx--;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIdx < activeQuestions.length - 1) {
+        currentIdx++;
+        renderQuestion();
+      }
+    }
+
+    function jumpTo(idx) {
+      currentIdx = idx;
+      renderQuestion();
+    }
+
+    function updateProgress() {
+      const answeredCount = Object.keys(userAnswers).length;
+      const total = activeQuestions.length;
+      document.getElementById("progressText").textContent = `${answeredCount} / ${total}`;
+      document.getElementById("progressFill").style.width = `${(answeredCount / total) * 100}%`;
+    }
+
+    function renderNav() {
+      const nav = document.getElementById("navGrid");
+      nav.innerHTML = "";
+      activeQuestions.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "nav-item";
+        btn.textContent = idx + 1;
+
+        if (idx === currentIdx) btn.classList.add("current");
+        if (flaggedIds.has(q.id)) btn.classList.add("flagged");
+
+        const ans = userAnswers[q.id];
+        if (ans !== undefined) {
+          if (selectedMode === "practice") {
+            btn.classList.add(ans === q.displayAnswer ? "correct" : "wrong");
+          } else {
+            btn.classList.add("answered");
+          }
+        }
+
+        btn.onclick = () => jumpTo(idx);
+        nav.appendChild(btn);
+      });
+    }
+
+    function confirmSubmit() {
+      const unanswered = activeQuestions.length - Object.keys(userAnswers).length;
+      if (unanswered > 0) {
+        const ok = confirm(`Bạn còn ${unanswered} câu chưa trả lời. Bạn có chắc muốn nộp bài ngay không?`);
+        if (!ok) return;
+      }
+      submitQuiz();
+    }
+
+    function convertHCMUTGrade(score10) {
+      if (score10 >= 9.5) return { gpa: "4.0", letter: "A+", rank: "Xuất sắc" };
+      if (score10 >= 8.5) return { gpa: "4.0", letter: "A", rank: "Giỏi / Xuất sắc" };
+      if (score10 >= 8.0) return { gpa: "3.5", letter: "B+", rank: "Khá giỏi" };
+      if (score10 >= 7.0) return { gpa: "3.0", letter: "B", rank: "Khá" };
+      if (score10 >= 6.5) return { gpa: "2.5", letter: "C+", rank: "Trung bình khá" };
+      if (score10 >= 5.5) return { gpa: "2.0", letter: "C", rank: "Trung bình" };
+      if (score10 >= 5.0) return { gpa: "1.5", letter: "D+", rank: "Trung bình yếu" };
+      if (score10 >= 4.0) return { gpa: "1.0", letter: "D", rank: "Đạt (Pass)" };
+      return { gpa: "0.0", letter: "F", rank: "Không đạt (Học lại)" };
+    }
+
+    function submitQuiz() {
+      stopTimer();
+      isSubmitted = true;
+      document.getElementById("timerPill").classList.remove("active", "urgent");
+      document.getElementById("quizSection").style.display = "none";
+      document.getElementById("resultSection").style.display = "block";
+
+      let correctCount = 0;
+      const topicStats = {};
+
+      activeQuestions.forEach((q) => {
+        if (!topicStats[q.topic]) topicStats[q.topic] = { total: 0, correct: 0 };
+        topicStats[q.topic].total++;
+        if (userAnswers[q.id] === q.displayAnswer) {
+          correctCount++;
+          topicStats[q.topic].correct++;
+        }
+      });
+
+      const total = activeQuestions.length;
+      const score10 = Number(((correctCount / total) * 10).toFixed(2));
+      const grade = convertHCMUTGrade(score10);
+
+      if (total === QUESTION_BANK.length) {
+        const prevBest = parseFloat(localStorage.getItem("im10001_best") || "0");
+        if (score10 > prevBest) {
+          localStorage.setItem("im10001_best", score10.toFixed(1));
+          document.getElementById("bestScoreStat").textContent = score10.toFixed(1) + "/10";
+        }
+      }
+
+      document.getElementById("resCorrect").textContent = `${correctCount}/${total}`;
+      document.getElementById("resScale10").textContent = score10.toFixed(1);
+      document.getElementById("resScale4").textContent = grade.gpa;
+      document.getElementById("resLetter").textContent = grade.letter;
+      document.getElementById("resRank").textContent = grade.rank;
+      document.getElementById("resultSubtitle").textContent =
+        score10 >= 8.0
+          ? "Chúc mừng! Bạn đã nắm rất vững kiến thức môn Giới thiệu ngành IM10001."
+          : score10 >= 5.0
+          ? "Khá tốt! Hãy xem lại các câu sai bên dưới để đạt điểm A trọn vẹn nhé."
+          : "Bạn cần ôn kỹ lại các tài liệu PDF trước kỳ thi cuối kỳ. Hãy thử chế độ ôn từng file!";
+
+      const bd = document.getElementById("breakdownList");
+      bd.innerHTML = "";
+      Object.keys(topicStats).forEach((tid) => {
+        const st = topicStats[tid];
+        const pct = Math.round((st.correct / st.total) * 100);
+        const item = document.createElement("div");
+        item.className = "breakdown-item";
+        item.innerHTML = `
+          <div class="breakdown-top">
+            <span>📄 ${getTopicFull(tid)}</span>
+            <span>${st.correct}/${st.total} (${pct}%)</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" style="width:${pct}%; background:${pct >= 80 ? 'var(--success)' : pct >= 50 ? 'var(--bk-blue)' : 'var(--danger)'}"></div>
+          </div>
+        `;
+        bd.appendChild(item);
+      });
+
+      const wrongCount = total - correctCount;
+      const retryWrongBtn = document.getElementById("retryWrongBtn");
+      retryWrongBtn.style.display = wrongCount > 0 ? "inline-block" : "none";
+      retryWrongBtn.textContent = `🎯 Ôn riêng ${wrongCount} câu làm sai`;
+
+      const rev = document.getElementById("reviewList");
+      rev.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      activeQuestions.forEach((q, idx) => {
+        const chosen = userAnswers[q.id];
+        const isCorrect = chosen === q.displayAnswer;
+        const card = document.createElement("div");
+        card.className = `review-item ${isCorrect ? "is-correct" : "is-wrong"}`;
+
+        const yourAnsText = chosen !== undefined
+          ? `${letters[chosen]}. ${q.displayOptions[chosen]}`
+          : "Chưa chọn đáp án";
+        const rightAnsText = `${letters[q.displayAnswer]}. ${q.displayOptions[q.displayAnswer]}`;
+
+        card.innerHTML = `
+          <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+            <strong style="color:var(--bk-blue)">Câu ${idx + 1} • ${getTopicLabel(q.topic)}</strong>
+            <span style="font-weight:700; color:${isCorrect ? "var(--success)" : "var(--danger)"}">
+              ${isCorrect ? "✅ Chính xác" : "❌ Chưa đúng"}
+            </span>
+          </div>
+          <div style="font-weight:700; margin-bottom:10px;">${q.q}</div>
+          <div style="font-size:14px; margin-bottom:4px;">
+            <strong>Bạn chọn:</strong> <span style="color:${isCorrect ? "var(--success)" : "var(--danger)"}">${yourAnsText}</span>
+          </div>
+          ${!isCorrect ? `<div style="font-size:14px; margin-bottom:8px;"><strong>Đáp án đúng:</strong> <span style="color:var(--success)">${rightAnsText}</span></div>` : ""}
+          <div style="font-size:13.5px; color:var(--muted); background:var(--bg); padding:10px 12px; border-radius:10px; margin-top:8px;">
+            <strong>Giải thích:</strong> ${q.exp}
+          </div>
+        `;
+        rev.appendChild(card);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function retryWrongOnly() {
+      const wrongOriginals = activeQuestions
+        .filter((q) => userAnswers[q.id] !== q.displayAnswer)
+        .map((q) => QUESTION_BANK.find((orig) => orig.id === q.id));
+
+      if (wrongOriginals.length === 0) return;
+      setMode("practice");
+      startQuiz(wrongOriginals);
+    }
+
+    function goHome() {
+      stopTimer();
+      document.getElementById("timerPill").classList.remove("active", "urgent");
+      document.getElementById("quizSection").style.display = "none";
+      document.getElementById("resultSection").style.display = "none";
+      document.getElementById("homeSection").style.display = "block";
+      document.getElementById("homeBtn").style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (document.getElementById("quizSection").style.display !== "block") return;
+      if (e.key === "ArrowRight") nextQuestion();
+      if (e.key === "ArrowLeft") prevQuestion();
+    });
+  </script>
+</body>
+</html>
